@@ -124,6 +124,20 @@ button:hover { background: var(--accent-hover); }
 #rt-status.offline { background: var(--danger); }
 @keyframes rt-blink { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
 
+#clear-chat-btn {
+  background: none;
+  border: 1px solid var(--muted);
+  color: var(--muted);
+  padding: 4px 10px;
+  font-size: 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+#clear-chat-btn:hover {
+  border-color: var(--text);
+  color: var(--text);
+}
+
 #close-chat-btn {
   background: none;
   color: var(--muted);

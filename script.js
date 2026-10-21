@@ -26,6 +26,7 @@ const emailInput = $('email');
 const passwordInput = $('password');
 const chatWindow = $('chat-window');
 const closeChat = $('close-chat-btn');
+const clearChatBtn = $('clear-chat-btn');
 const messagesList = $('messages-list');
 const messageInput = $('message-input');
 const sendBtn = $('send-btn');
@@ -80,6 +81,14 @@ _sb.auth.onAuthStateChange(async (event, session) => {
 });
 
 closeChat.addEventListener('click', () => _sb.auth.signOut());
+
+clearChatBtn.addEventListener('click', () => {
+  messagesList.innerHTML = '';
+  messagesList.appendChild(typingIndicator);
+  _renderedIds = new Set();
+  _lastMsgAt = null;
+  scrollToBottom();
+});
 
 // ============ CHAT ============
 async function initChat() {
